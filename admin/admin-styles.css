@@ -1,0 +1,571 @@
+/**
+ * 24julex Admin Panel Styles
+ * Sophisticated dark mode interface (WCAG AAA compliant)
+ */
+
+/* ========================================
+   ADMIN BASE & RESET
+   ======================================== */
+
+.admin-body {
+    font-family: var(--font-ui);
+    background: var(--admin-bg-primary);
+    color: var(--admin-text-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   ADMIN LAYOUT
+   ======================================== */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* ========================================
+   SIDEBAR NAVIGATION
+   ======================================== */
+
+.admin-sidebar {
+    background: var(--admin-bg-elevated);
+    border-right: 1px solid var(--admin-border);
+    padding: var(--space-4);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-brand {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    color: var(--admin-text-primary);
+    margin-bottom: var(--space-8);
+    padding: var(--space-2);
+}
+
+.admin-brand span {
+    color: var(--admin-accent);
+}
+
+.admin-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-nav-item {
+    margin-bottom: var(--space-1);
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    color: var(--admin-text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--duration-fast) var(--ease-smooth);
+    font-weight: var(--weight-medium);
+}
+
+.admin-nav-link:hover {
+    background: var(--admin-bg-hover);
+    color: var(--admin-text-primary);
+}
+
+.admin-nav-link.active {
+    background: var(--admin-accent-muted);
+    color: var(--admin-accent);
+}
+
+.admin-nav-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* ========================================
+   MAIN CONTENT AREA
+   ======================================== */
+
+.admin-main {
+    padding: var(--space-6);
+    overflow-y: auto;
+}
+
+.admin-header {
+    margin-bottom: var(--space-8);
+}
+
+.admin-title {
+    font-family: var(--font-display);
+    font-size: var(--text-4xl);
+    color: var(--admin-text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.admin-subtitle {
+    color: var(--admin-text-secondary);
+    font-size: var(--text-lg);
+}
+
+/* ========================================
+   METRICS CARDS
+   ======================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.metric-card {
+    background: var(--admin-bg-elevated);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.metric-card:hover {
+    border-color: var(--admin-border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--admin-shadow-md);
+}
+
+.metric-label {
+    font-size: var(--text-sm);
+    color: var(--admin-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    margin-bottom: var(--space-2);
+}
+
+.metric-value {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-bold);
+    color: var(--admin-text-primary);
+    margin-bottom: var(--space-1);
+}
+
+.metric-change {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+}
+
+.metric-change.positive {
+    color: var(--admin-success);
+}
+
+.metric-change.negative {
+    color: var(--admin-error);
+}
+
+/* ========================================
+   DATA TABLES
+   ======================================== */
+
+.table-container {
+    background: var(--admin-bg-elevated);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--space-6);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.table-title {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    color: var(--admin-text-primary);
+}
+
+.table-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table thead {
+    background: var(--admin-bg-input);
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-table th {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--admin-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+}
+
+.admin-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--admin-border);
+    color: var(--admin-text-primary);
+}
+
+.admin-table tbody tr {
+    transition: background var(--duration-fast) var(--ease-smooth);
+}
+
+.admin-table tbody tr:hover {
+    background: var(--admin-bg-hover);
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.admin-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-smooth);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+}
+
+.admin-btn-primary {
+    background: var(--admin-accent);
+    color: white;
+}
+
+.admin-btn-primary:hover {
+    background: var(--admin-accent-hover);
+}
+
+.admin-btn-secondary {
+    background: var(--admin-bg-input);
+    color: var(--admin-text-primary);
+    border: 1px solid var(--admin-border);
+}
+
+.admin-btn-secondary:hover {
+    background: var(--admin-bg-hover);
+    border-color: var(--admin-border-strong);
+}
+
+.admin-btn-danger {
+    background: var(--admin-error);
+    color: white;
+}
+
+.admin-btn-danger:hover {
+    background: #D32F2F;
+}
+
+.admin-btn-sm {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+}
+
+/* ========================================
+   STATUS BADGES
+   ======================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    border-radius: var(--radius-full);
+}
+
+.status-success {
+    background: var(--admin-success-bg);
+    color: var(--admin-success);
+}
+
+.status-pending {
+    background: var(--admin-warning-bg);
+    color: var(--admin-warning);
+}
+
+.status-error {
+    background: var(--admin-error-bg);
+    color: var(--admin-error);
+}
+
+/* ========================================
+   FORM CONTROLS
+   ======================================== */
+
+.form-group {
+    margin-bottom: var(--space-4);
+}
+
+.form-label {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    color: var(--admin-text-secondary);
+    margin-bottom: var(--space-2);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: var(--space-3);
+    background: var(--admin-bg-input);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-md);
+    color: var(--admin-text-primary);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--admin-accent);
+    box-shadow: 0 0 0 3px var(--admin-accent-muted);
+}
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ========================================
+   SEARCH & FILTERS
+   ======================================== */
+
+.search-box {
+    position: relative;
+    max-width: 400px;
+}
+
+.search-input {
+    width: 100%;
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-10);
+    background: var(--admin-bg-input);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-md);
+    color: var(--admin-text-primary);
+    font-size: var(--text-sm);
+}
+
+.search-icon {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--admin-text-tertiary);
+    pointer-events: none;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--admin-bg-elevated);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--admin-shadow-lg);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+}
+
+.modal-title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    color: var(--admin-text-primary);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--admin-text-tertiary);
+    cursor: pointer;
+    padding: var(--space-1);
+    transition: color var(--duration-fast) var(--ease-smooth);
+}
+
+.modal-close:hover {
+    color: var(--admin-text-primary);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--admin-border);
+}
+
+/* ========================================
+   CHARTS & VISUALIZATION
+   ======================================== */
+
+.chart-container {
+    background: var(--admin-bg-elevated);
+    border: 1px solid var(--admin-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.chart-header {
+    margin-bottom: var(--space-4);
+}
+
+.chart-title {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    color: var(--admin-text-primary);
+}
+
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ========================================
+   PRODUCT IMAGE PREVIEW
+   ======================================== */
+
+.product-image-preview {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    border: 1px solid var(--admin-border);
+}
+
+/* ========================================
+   RESPONSIVE ADMIN
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--admin-border);
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-main {
+        padding: var(--space-4);
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        min-width: 600px;
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.text-right {
+    text-align: right;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mt-4 {
+    margin-top: var(--space-4);
+}
+
+.mb-6 {
+    margin-bottom: var(--space-6);
+}

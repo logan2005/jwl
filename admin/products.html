@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | 24julex Admin</title>
+
+    <link rel="stylesheet" href="../assets/design-tokens.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">24<span>julex</span></div>
+
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="index.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" />
+                                <rect x="14" y="3" width="7" height="7" />
+                                <rect x="14" y="14" width="7" height="7" />
+                                <rect x="3" y="14" width="7" height="7" />
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="products.html" class="admin-nav-link active">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                                <line x1="7" y1="7" x2="7.01" y2="7" />
+                            </svg>
+                            Products
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="orders.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                <line x1="3" y1="6" x2="21" y2="6" />
+                                <path d="M16 10a4 4 0 0 1-8 0" />
+                            </svg>
+                            Orders
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="inventory.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg>
+                            Inventory
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="analytics.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                            Analytics
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header flex-between">
+                <div>
+                    <h1 class="admin-title">Products</h1>
+                    <p class="admin-subtitle">Manage your product catalog</p>
+                </div>
+                <button class="admin-btn admin-btn-primary" onclick="openAddProductModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Add Product
+                </button>
+            </header>
+
+            <!-- Search & Filter -->
+            <div class="flex-between mb-6">
+                <div class="search-box">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search products..." id="productSearch">
+                </div>
+
+                <select class="form-select" style="max-width: 200px;" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="necklaces">Necklaces</option>
+                    <option value="rings">Rings</option>
+                    <option value="earrings">Earrings</option>
+                    <option value="bracelets">Bracelets</option>
+                    <option value="anklets">Anklets</option>
+                </select>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay hidden" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Add Product</h2>
+                <button class="modal-close" onclick="closeProductModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <div class="form-group">
+                    <label class="form-label" for="productName">Product Name</label>
+                    <input type="text" class="form-input" id="productName" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productCategory">Category</label>
+                    <select class="form-select" id="productCategory" required>
+                        <option value="">Select category</option>
+                        <option value="necklaces">Necklaces</option>
+                        <option value="rings">Rings</option>
+                        <option value="earrings">Earrings</option>
+                        <option value="bracelets">Bracelets</option>
+                        <option value="anklets">Anklets</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productPrice">Price (₹)</label>
+                    <input type="number" class="form-input" id="productPrice" min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productStock">Stock Quantity</label>
+                    <input type="number" class="form-input" id="productStock" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="productDescription">Description</label>
+                    <textarea class="form-textarea" id="productDescription" required></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="admin-btn admin-btn-secondary"
+                        onclick="closeProductModal()">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-app.js"></script>
+
+</body>
+
+</html>

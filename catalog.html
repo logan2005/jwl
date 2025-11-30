@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | 24julex</title>
+    <meta name="description"
+        content="Browse the full 24julex collection of anti-tarnish jewellery. Modern, affordable luxury pieces.">
+
+    <link rel="stylesheet" href="assets/design-tokens.css">
+    <link rel="stylesheet" href="public-styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">24<span>julex</span></a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="catalog.html" class="nav-link">Shop</a></li>
+                <li><a href="index.html#collections" class="nav-link">Collections</a></li>
+                <li><a href="index.html#story" class="nav-link">Our Story</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </div>
+                <div class="nav-icon" onclick="window.location.href='login.html'" style="cursor: pointer;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <div class="nav-icon cart-badge" onclick="window.location.href='cart.html'" style="cursor: pointer;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Catalog Header -->
+    <section class="section-sm">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">Shop Collection</h1>
+                <p class="section-subtitle">Discover our full range of anti-tarnish jewellery</p>
+            </div>
+
+            <!-- Filter & Sort Bar -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); flex-wrap: wrap; gap: var(--space-3);">
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+                    <button class="btn btn-secondary" style="padding: var(--space-2) var(--space-4);"
+                        onclick="filterCategory('')">All</button>
+                    <button class="btn btn-secondary" style="padding: var(--space-2) var(--space-4);"
+                        onclick="filterCategory('necklaces')">Necklaces</button>
+                    <button class="btn btn-secondary" style="padding: var(--space-2) var(--space-4);"
+                        onclick="filterCategory('rings')">Rings</button>
+                    <button class="btn btn-secondary" style="padding: var(--space-2) var(--space-4);"
+                        onclick="filterCategory('earrings')">Earrings</button>
+                    <button class="btn btn-secondary" style="padding: var(--space-2) var(--space-4);"
+                        onclick="filterCategory('bracelets')">Bracelets</button>
+                </div>
+
+                <select
+                    style="padding: var(--space-2) var(--space-4); border-radius: var(--radius-lg); border: 2px solid var(--color-ink); font-family: var(--font-ui); font-size: var(--text-sm);"
+                    onchange="sortProducts(this.value)">
+                    <option value="default">Sort By</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A-Z</option>
+                </select>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="catalogGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>24julex</h3>
+                    <p>Modern anti-tarnish jewellery designed for the confident Gen Z. Accessible luxury
+                        that lasts.</p>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">All Products</a></li>
+                        <li><a href="catalog.html">Necklaces</a></li>
+                        <li><a href="catalog.html">Rings</a></li>
+                        <li><a href="catalog.html">Earrings</a></li>
+                        <li><a href="catalog.html">Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Care Guide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Follow Us</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">TikTok</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 24julex. All rights reserved. Designed with confidence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="public-app.js"></script>
+    <script>
+        // Catalog-specific functionality
+        const catalogProducts = [
+            { id: 1, name: 'Layered Chain Necklace', category: 'necklaces', price: 2499, image: 'assets/images/hero-necklace.png', badge: 'New' },
+            { id: 2, name: 'Minimalist Bracelet', category: 'bracelets', price: 1899, image: 'assets/images/product-bracelet.png' },
+            { id: 3, name: 'Geometric Hoops', category: 'earrings', price: 1599, image: 'assets/images/hero-necklace.png', badge: 'Bestseller' },
+            { id: 4, name: 'Stacking Rings Set', category: 'rings', price: 2199, image: 'assets/images/product-bracelet.png' },
+            { id: 5, name: 'Statement Pendant', category: 'necklaces', price: 3299, image: 'assets/images/hero-necklace.png', badge: 'Limited' },
+            { id: 6, name: 'Delicate Chain Anklet', category: 'anklets', price: 1399, image: 'assets/images/product-bracelet.png' },
+            { id: 7, name: 'Pearl Drop Earrings', category: 'earrings', price: 2799, image: 'assets/images/hero-necklace.png' },
+            { id: 8, name: 'Classic Gold Band', category: 'rings', price: 1799, image: 'assets/images/product-bracelet.png' },
+            { id: 9, name: 'Charm Bracelet', category: 'bracelets', price: 2499, image: 'assets/images/hero-necklace.png', badge: 'New' },
+        ];
+
+        let currentFilter = '';
+        let currentSort = 'default';
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+
+            let filtered = currentFilter
+                ? catalogProducts.filter(p => p.category === currentFilter)
+                : catalogProducts;
+
+            // Sorting
+            if (currentSort === 'price-low') {
+                filtered = [...filtered].sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-high') {
+                filtered = [...filtered].sort((a, b) => b.price - a.price);
+            } else if (currentSort === 'name') {
+                filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            grid.innerHTML = filtered.map(product => `
+        <div class="product-card slide-in-up">
+          <a href="product.html?id=${product.id}" class="product-link">
+            <div class="product-image">
+              ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+              <img src="${product.image}" alt="${product.name}">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">${product.name}</h3>
+              <p class="product-category" style="text-transform: capitalize;">${product.category}</p>
+              <p class="product-price">₹${product.price.toLocaleString()}</p>
+            </div>
+          </a>
+          <button class="btn-add-to-cart" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image}', event)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+      `).join('');
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            renderCatalog();
+        }
+
+
+
+        function sortProducts(sortBy) {
+            currentSort = sortBy;
+            renderCatalog();
+        }
+
+        function addToCart(id, name, price, image, event) {
+            if (event) event.preventDefault();
+            if (window.julexCart) {
+                window.julexCart.addItem({ id, name, price, image });
+            }
+        }
+
+        // Initial render
+        renderCatalog();
+    </script>
+
+</body>
+
+</html>

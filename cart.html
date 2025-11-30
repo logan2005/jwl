@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | 24julex</title>
+
+    <link rel="stylesheet" href="assets/design-tokens.css">
+    <link rel="stylesheet" href="public-styles.css">
+    <style>
+        .cart-section {
+            padding: var(--space-12) 0;
+            min-height: 70vh;
+        }
+
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-8);
+            margin-top: var(--space-6);
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-6);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: var(--space-4);
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+        }
+
+        .cart-item-details h3 {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            margin-bottom: var(--space-2);
+        }
+
+        .cart-item-price {
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: var(--weight-bold);
+            color: var(--color-accent);
+            margin-bottom: var(--space-3);
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--color-border);
+            background: white;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--color-accent);
+            background: var(--color-accent-muted);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .remove-btn {
+            color: var(--color-error);
+            cursor: pointer;
+            font-family: var(--font-ui);
+            font-size: var(--text-sm);
+            text-decoration: underline;
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-6);
+            height: fit-content;
+            position: sticky;
+            top: var(--space-8);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .summary-row.total {
+            border-bottom: none;
+            font-family: var(--font-display);
+            font-size: var(--text-2xl);
+            font-weight: var(--weight-bold);
+            color: var(--color-accent);
+            padding-top: var(--space-4);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: var(--space-12) 0;
+        }
+
+        .empty-cart-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto var(--space-4);
+            opacity: 0.3;
+        }
+
+        @media (max-width: 1024px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">24<span>julex</span></a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="catalog.html" class="nav-link">Shop</a></li>
+                <li><a href="index.html#collections" class="nav-link">Collections</a></li>
+                <li><a href="index.html#story" class="nav-link">Our Story</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="nav-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                </div>
+                <div class="nav-icon" onclick="window.location.href='login.html'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <div class="nav-icon cart-badge" onclick="window.location.href='cart.html'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+
+            <div class="menu-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <h1 style="font-family: var(--font-display); font-size: var(--text-4xl); margin-bottom: var(--space-2);">
+                Shopping Cart</h1>
+            <p style="color: var(--color-ink-secondary); margin-bottom: var(--space-6);">Review and manage your selected
+                items</p>
+
+            <div id="cartContent"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>24julex</h3>
+                    <p>Modern anti-tarnish jewellery designed for the confident Gen Z.</p>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">All Products</a></li>
+                        <li><a href="catalog.html">Necklaces</a></li>
+                        <li><a href="catalog.html">Rings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-heading">Follow</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">TikTok</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 24julex. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="public-app.js"></script>
+    <script>
+        function renderCart() {
+            const cartContent = document.getElementById('cartContent');
+            const cart = window.julexCart;
+
+            if (!cart || cart.items.length === 0) {
+                cartContent.innerHTML = `
+          <div class="empty-cart">
+            <svg class="empty-cart-icon" viewBox="0 0 24 24" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="1">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <h2 style="font-family: var(--font-display); margin-bottom: var(--space-3);">Your cart is empty</h2>
+            <p style="color: var(--color-ink-secondary); margin-bottom: var(--space-6);">Add some beautiful pieces to get started</p>
+            <a href="catalog.html" class="btn btn-primary btn-lg">Continue Shopping</a>
+          </div>
+        `;
+                return;
+            }
+
+            const subtotal = cart.getTotal();
+            const shipping = 0; // Free shipping
+            const total = subtotal + shipping;
+
+            cartContent.innerHTML = `
+        <div class="cart-grid">
+          <div class="cart-items">
+            <h2 style="font-family: var(--font-display); margin-bottom: var(--space-4);">Items (${cart.items.length})</h2>
+            ${cart.items.map(item => `
+              <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                <div class="cart-item-details">
+                  <h3>${item.name}</h3>
+                  <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+                  <div class="cart-item-quantity">
+                    <button class="qty-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">−</button>
+                    <span style="min-width: 40px; text-align: center; font-weight: bold;">${item.quantity}</span>
+                    <button class="qty-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                  </div>
+                </div>
+                <div class="cart-item-actions">
+                  <div style="font-family: var(--font-display); font-size: var(--text-xl); font-weight: bold;">₹${(item.price * item.quantity).toLocaleString()}</div>
+                  <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          
+          <div class="cart-summary">
+            <h2 style="font-family: var(--font-display); margin-bottom: var(--space-4);">Order Summary</h2>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>₹${subtotal.toLocaleString()}</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span style="color: var(--color-success);">FREE</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span>₹${total.toLocaleString()}</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: var(--space-4); background: var(--gradient-gold); border: none;" onclick="checkout()">
+              Proceed to Checkout
+            </button>
+            <a href="catalog.html" style="display: block; text-align: center; margin-top: var(--space-3); color: var(--color-ink-secondary);">Continue Shopping</a>
+          </div>
+        </div>
+      `;
+        }
+
+        function updateQuantity(id, newQty) {
+            if (newQty < 1) {
+                removeFromCart(id);
+                return;
+            }
+            window.julexCart.updateQuantity(id, newQty);
+            renderCart();
+        }
+
+        function removeFromCart(id) {
+            if (confirm('Remove this item from cart?')) {
+                window.julexCart.removeItem(id);
+                renderCart();
+            }
+        }
+
+        function checkout() {
+            alert('Checkout functionality would be implemented here. Please login/signup to continue.');
+            window.location.href = 'login.html';
+        }
+
+        window.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+
+</body>
+
+</html>

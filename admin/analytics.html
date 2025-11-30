@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | 24julex Admin</title>
+    <link rel="stylesheet" href="../assets/design-tokens.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-brand">24<span>julex</span></div>
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item"><a href="index.html" class="admin-nav-link"><svg class="admin-nav-icon"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" />
+                                <rect x="14" y="3" width="7" height="7" />
+                                <rect x="14" y="14" width="7" height="7" />
+                                <rect x="3" y="14" width="7" height="7" />
+                            </svg>Dashboard</a></li>
+                    <li class="admin-nav-item"><a href="products.html" class="admin-nav-link"><svg
+                                class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                                <line x1="7" y1="7" x2="7.01" y2="7" />
+                            </svg>Products</a></li>
+                    <li class="admin-nav-item"><a href="orders.html" class="admin-nav-link"><svg class="admin-nav-icon"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                <line x1="3" y1="6" x2="21" y2="6" />
+                                <path d="M16 10a4 4 0 0 1-8 0" />
+                            </svg>Orders</a></li>
+                    <li class="admin-nav-item"><a href="inventory.html" class="admin-nav-link"><svg
+                                class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg>Inventory</a></li>
+                    <li class="admin-nav-item"><a href="analytics.html" class="admin-nav-link active"><svg
+                                class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>Analytics</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 class="admin-title">Analytics</h1>
+                <p class="admin-subtitle">Insights and performance metrics</p>
+            </header>
+
+            <div class="metrics-grid mb-6">
+                <div class="metric-card">
+                    <div class="metric-label">Total Revenue (Nov)</div>
+                    <div class="metric-value">₹1,24,500</div>
+                    <div class="metric-change positive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                        <span>+12.5%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Conversion Rate</div>
+                    <div class="metric-value">3.2%</div>
+                    <div class="metric-change positive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                        <span>+0.4%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Avg Session Duration</div>
+                    <div class="metric-value">4:32</div>
+                    <div class="metric-change positive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                        <span>+18s</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Returning Customers</div>
+                    <div class="metric-value">42%</div>
+                    <div class="metric-change positive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                        <span>+5%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3 class="chart-title">Revenue Trend (30 Days)</h3>
+                </div>
+                <canvas id="revenueChart" width="1000" height="300"></canvas>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-6);">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Top Products by Revenue</h3>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th class="text-right">Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Statement Pendant</td>
+                                <td class="text-right">₹32,990</td>
+                            </tr>
+                            <tr>
+                                <td>Layered Necklace</td>
+                                <td class="text-right">₹28,488</td>
+                            </tr>
+                            <tr>
+                                <td>Stacking Rings</td>
+                                <td class="text-right">₹24,189</td>
+                            </tr>
+                            <tr>
+                                <td>Geometric Hoops</td>
+                                <td class="text-right">₹18,789</td>
+                            </tr>
+                            <tr>
+                                <td>Minimalist Bracelet</td>
+                                <td class="text-right">₹15,120</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Traffic Sources</h3>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th class="text-right">Visitors</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Instagram</td>
+                                <td class="text-right">1,245</td>
+                            </tr>
+                            <tr>
+                                <td>Direct</td>
+                                <td class="text-right">987</td>
+                            </tr>
+                            <tr>
+                                <td>Google Search</td>
+                                <td class="text-right">654</td>
+                            </tr>
+                            <tr>
+                                <td>TikTok</td>
+                                <td class="text-right">432</td>
+                            </tr>
+                            <tr>
+                                <td>Pinterest</td>
+                                <td class="text-right">321</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin-app.js"></script>
+</body>
+
+</html>

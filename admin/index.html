@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | 24julex Admin</title>
+
+    <!-- Design Tokens -->
+    <link rel="stylesheet" href="../assets/design-tokens.css">
+    <!-- Admin Styles -->
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="admin-brand">24<span>julex</span></div>
+
+            <nav>
+                <ul class="admin-nav">
+                    <li class="admin-nav-item">
+                        <a href="index.html" class="admin-nav-link active">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7" />
+                                <rect x="14" y="3" width="7" height="7" />
+                                <rect x="14" y="14" width="7" height="7" />
+                                <rect x="3" y="14" width="7" height="7" />
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="products.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                                <line x1="7" y1="7" x2="7.01" y2="7" />
+                            </svg>
+                            Products
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="orders.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                                <line x1="3" y1="6" x2="21" y2="6" />
+                                <path d="M16 10a4 4 0 0 1-8 0" />
+                            </svg>
+                            Orders
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="inventory.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                                <line x1="12" y1="22.08" x2="12" y2="12" />
+                            </svg>
+                            Inventory
+                        </a>
+                    </li>
+                    <li class="admin-nav-item">
+                        <a href="analytics.html" class="admin-nav-link">
+                            <svg class="admin-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                            Analytics
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 class="admin-title">Dashboard</h1>
+                <p class="admin-subtitle">Welcome back! Here's what's happening with your store.</p>
+            </header>
+
+            <!-- Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Total Revenue</div>
+                    <div class="metric-value">₹1,24,500</div>
+                    <div class="metric-change positive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                        <span>+12.5% from last month</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Orders</div>
+                    <div class="metric-value">247</div>
+                    <div class="metric-change positive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                        <span>+8.3% from last month</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Avg. Order Value</div>
+                    <div class="metric-value">₹504</div>
+                    <div class="metric-change positive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="18 15 12 9 6 15" />
+                        </svg>
+                        <span>+3.2% from last month</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Low Stock Items</div>
+                    <div class="metric-value">12</div>
+                    <div class="metric-change negative">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                        <span>Needs attention</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Recent Orders</h2>
+                    <a href="orders.html" class="admin-btn admin-btn-secondary admin-btn-sm">View All</a>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-1247</td>
+                            <td>Priya Sharma</td>
+                            <td>Layered Chain Necklace</td>
+                            <td>₹2,499</td>
+                            <td><span class="status-badge status-success">Fulfilled</span></td>
+                            <td>Nov 28, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1246</td>
+                            <td>Arjun Patel</td>
+                            <td>Geometric Hoops</td>
+                            <td>₹1,599</td>
+                            <td><span class="status-badge status-pending">Processing</span></td>
+                            <td>Nov 28, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1245</td>
+                            <td>Neha Gupta</td>
+                            <td>Stacking Rings Set</td>
+                            <td>₹2,199</td>
+                            <td><span class="status-badge status-success">Fulfilled</span></td>
+                            <td>Nov 27, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1244</td>
+                            <td>Rahul Kumar</td>
+                            <td>Minimalist Bracelet</td>
+                            <td>₹1,899</td>
+                            <td><span class="status-badge status-pending">Processing</span></td>
+                            <td>Nov 27, 2025</td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-1243</td>
+                            <td>Ananya Singh</td>
+                            <td>Statement Pendant</td>
+                            <td>₹3,299</td>
+                            <td><span class="status-badge status-success">Fulfilled</span></td>
+                            <td>Nov 26, 2025</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6);">
+                <!-- Sales Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Sales Overview (7 Days)</h3>
+                    </div>
+                    <canvas id="salesChart" width="600" height="300"></canvas>
+                </div>
+
+                <!-- Top Products -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Top Products</h3>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th class="text-right">Sales</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Layered Necklace</td>
+                                <td class="text-right">42</td>
+                            </tr>
+                            <tr>
+                                <td>Geometric Hoops</td>
+                                <td class="text-right">38</td>
+                            </tr>
+                            <tr>
+                                <td>Stacking Rings</td>
+                                <td class="text-right">31</td>
+                            </tr>
+                            <tr>
+                                <td>Statement Pendant</td>
+                                <td class="text-right">28</td>
+                            </tr>
+                            <tr>
+                                <td>Minimalist Bracelet</td>
+                                <td class="text-right">24</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="admin-app.js"></script>
+
+</body>
+
+</html>

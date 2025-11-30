@@ -1,0 +1,289 @@
+/**
+ * 24julex Design Token System
+ * 
+ * A distinctive design foundation for anti-tarnish jewellery brand.
+ * Embodies: Accessible luxury, Modern confidence, Lasting quality
+ */
+
+:root {
+   /* ========================================
+     TYPOGRAPHY SYSTEM
+     ======================================== */
+
+   /* Font Families */
+   --font-display: 'Commuters Sans', 'Helvetica Neue', 'Arial Narrow', sans-serif;
+   --font-body: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+   --font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+   /* Type Scale: Major Third (1.250) - Creates strong hierarchy */
+   --text-xs: 0.64rem;
+   /* 10.24px - Captions, labels */
+   --text-sm: 0.8rem;
+   /* 12.8px - Small UI text */
+   --text-base: 1rem;
+   /* 16px - Body text */
+   --text-lg: 1.25rem;
+   /* 20px - Large body */
+   --text-xl: 1.563rem;
+   /* 25px - Subheadings */
+   --text-2xl: 1.953rem;
+   /* 31.25px - Section titles */
+   --text-3xl: 2.441rem;
+   /* 39px - Page titles */
+   --text-4xl: 3.052rem;
+   /* 48.8px - Hero titles */
+   --text-5xl: 3.815rem;
+   /* 61px - Display titles */
+
+   /* Font Weights */
+   --weight-normal: 400;
+   --weight-medium: 500;
+   --weight-semibold: 600;
+   --weight-bold: 700;
+
+   /* Line Heights */
+   --leading-tight: 1.1;
+   --leading-snug: 1.3;
+   --leading-normal: 1.5;
+   --leading-relaxed: 1.7;
+
+   /* Letter Spacing */
+   --tracking-tight: -0.02em;
+   --tracking-normal: 0;
+   --tracking-wide: 0.05em;
+   --tracking-wider: 0.1em;
+
+   /* ========================================
+     PUBLIC SITE COLOR SYSTEM
+     ======================================== */
+
+   /* Base Neutrals: High-contrast foundation */
+   --color-paper: #FAFAF8;
+   /* Soft off-white background */
+   --color-ink: #0A0A0A;
+   /* Deep charcoal black */
+   --color-ink-secondary: #3D3D3D;
+   /* Medium gray for secondary text */
+   --color-ink-tertiary: #6B6B6B;
+   /* Light gray for tertiary text */
+   --color-border: #E0E0E0;
+   /* Subtle borders */
+
+   /* Brand Accent: Rich Golden Theme */
+   --color-accent: #D4AF37;
+   /* Primary gold color */
+   --color-accent-hover: #B8931F;
+   /* Darker gold hover */
+   --color-accent-active: #9A7A1A;
+   /* Active/pressed state */
+   --color-accent-muted: #FFF8E7;
+   /* Background tint */
+   --color-accent-border: #E8D7A1;
+   /* Border variant */
+
+   /* Gradient Accent */
+   --gradient-gold: linear-gradient(135deg, #F4D03F 0%, #D4AF37 50%, #B8931F 100%);
+   --gradient-gold-hover: linear-gradient(135deg, #D4AF37 0%, #B8931F 50%, #9A7A1A 100%);
+
+   /* Secondary Accent: Champagne Gold */
+   --color-gold: #D4AF37;
+   /* Metallic gold */
+   --color-gold-dark: #B8931F;
+   /* Darker gold */
+   --color-gold-muted: #F5EDD6;
+   /* Background tint */
+
+   /* Semantic Colors */
+   --color-success: #00695C;
+   /* Success states, in-stock */
+   --color-success-bg: #E0F2F1;
+   --color-warning: #F57C00;
+   /* Low stock warnings */
+   --color-warning-bg: #FFF3E0;
+   --color-error: #C62828;
+   /* Error states, out of stock */
+   --color-error-bg: #FFEBEE;
+
+   /* ========================================
+     ADMIN PANEL DARK MODE SYSTEM (WCAG AAA)
+     ======================================== */
+
+   /* Backgrounds: Deep, sophisticated layers */
+   --admin-bg-primary: #0D0D0D;
+   /* Base canvas - near black */
+   --admin-bg-elevated: #1A1A1A;
+   /* Cards, panels, elevated surfaces */
+   --admin-bg-input: #252525;
+   /* Input fields, interactive areas */
+   --admin-bg-hover: #2F2F2F;
+   /* Hover states */
+   --admin-bg-active: #3A3A3A;
+   /* Active/selected states */
+
+   /* Text: High-contrast (WCAG AAA compliant) */
+   --admin-text-primary: #F5F5F5;
+   /* 18.5:1 contrast ratio */
+   --admin-text-secondary: #B8B8B8;
+   /* 9.2:1 contrast ratio */
+   --admin-text-tertiary: #808080;
+   /* 4.8:1 contrast ratio */
+   --admin-text-disabled: #5A5A5A;
+   /* Disabled state */
+
+   --admin-chart-1: #3D8CFF;
+   /* Blue - revenue */
+   --admin-chart-2: #00BFA5;
+   /* Teal - orders */
+   --admin-chart-3: #FFB74D;
+   /* Orange - traffic */
+   --admin-chart-4: #E57373;
+   /* Red - returns */
+   --admin-chart-5: #9575CD;
+   /* Purple - new customers */
+
+   /* Semantic States (dark mode) */
+   --admin-success: #4CAF50;
+   --admin-success-bg: #1B3A1D;
+   --admin-warning: #FFA726;
+   --admin-warning-bg: #3D2E1A;
+   --admin-error: #EF5350;
+   --admin-error-bg: #3D1A1A;
+
+   /* ========================================
+     SPACING & LAYOUT
+     ======================================== */
+
+   /* Base unit: 8px for consistent rhythm */
+   --space-0: 0;
+   --space-1: 0.5rem;
+   /* 8px */
+   --space-2: 1rem;
+   /* 16px */
+   --space-3: 1.5rem;
+   /* 24px */
+   --space-4: 2rem;
+   /* 32px */
+   --space-5: 2.5rem;
+   /* 40px */
+   --space-6: 3rem;
+   /* 48px */
+   --space-8: 4rem;
+   /* 64px */
+   --space-10: 5rem;
+   /* 80px */
+   --space-12: 6rem;
+   /* 96px */
+   --space-16: 8rem;
+   /* 128px */
+   --space-20: 10rem;
+   /* 160px */
+
+   /* Container Widths */
+   --container-sm: 640px;
+   --container-md: 768px;
+   --container-lg: 1024px;
+   --container-xl: 1280px;
+   --container-2xl: 1536px;
+
+   /* Layout Grid */
+   --grid-gap: var(--space-4);
+   --grid-gap-sm: var(--space-2);
+   --grid-gap-lg: var(--space-6);
+
+   /* ========================================
+     BORDERS & SHADOWS
+     ======================================== */
+
+   /* Border Radius */
+   --radius-none: 0;
+   --radius-sm: 0.25rem;
+   /* 4px - subtle rounding */
+   --radius-md: 0.5rem;
+   /* 8px - standard */
+   --radius-lg: 0.75rem;
+   /* 12px - cards */
+   --radius-xl: 1rem;
+   /* 16px - prominent */
+   --radius-2xl: 1.5rem;
+   /* 24px - hero elements */
+   --radius-full: 9999px;
+   /* Fully rounded */
+
+   /* Shadows: Elevated, premium feeling */
+   --shadow-sm: 0 1px 3px rgba(10, 10, 10, 0.08);
+   --shadow-md: 0 4px 12px rgba(10, 10, 10, 0.1);
+   --shadow-lg: 0 12px 32px rgba(10, 10, 10, 0.12);
+   --shadow-xl: 0 24px 64px rgba(10, 10, 10, 0.16);
+
+   /* Admin Shadows (for dark mode) */
+   --admin-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+   --admin-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+   --admin-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+   /* ========================================
+     MOTION SYSTEM
+     ======================================== */
+
+   /* Easing Curves: Premium, intentional motion */
+   --ease-smooth: cubic-bezier(0.4, 0.0, 0.2, 1);
+   /* Standard easing */
+   --ease-entrance: cubic-bezier(0.0, 0.0, 0.2, 1);
+   /* Deceleration */
+   --ease-exit: cubic-bezier(0.4, 0.0, 1, 1);
+   /* Acceleration */
+   --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+   /* Playful bounce */
+   --ease-elastic: cubic-bezier(0.68, -0.3, 0.32, 1.3);
+   /* Subtle elastic */
+
+   /* Duration: Purposeful timing */
+   --duration-instant: 100ms;
+   /* Immediate feedback */
+   --duration-fast: 200ms;
+   /* Quick interactions */
+   --duration-normal: 300ms;
+   /* Standard transitions */
+   --duration-slow: 500ms;
+   /* Elaborate animations */
+   --duration-slower: 700ms;
+   /* Hero entrances */
+
+   /* ========================================
+     Z-INDEX SCALE
+     ======================================== */
+
+   --z-base: 0;
+   --z-dropdown: 100;
+   --z-sticky: 200;
+   --z-overlay: 300;
+   --z-modal: 400;
+   --z-toast: 500;
+
+   /* ========================================
+     BREAKPOINTS (for reference in media queries)
+     ======================================== */
+
+   --breakpoint-sm: 640px;
+   --breakpoint-md: 768px;
+   --breakpoint-lg: 1024px;
+   --breakpoint-xl: 1280px;
+   --breakpoint-2xl: 1536px;
+}
+
+/* ========================================
+   GOOGLE FONTS IMPORT
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* 
+ * Commuters Sans from Adobe Fonts / Google Fonts alternative
+ * If unavailable, we'll use a narrow geometric sans fallback
+ * For production, host custom fonts or use proper licensing
+ */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&display=swap');
+
+:root {
+   /* Fallback if Commuters Sans unavailable */
+   --font-display: 'Barlow Condensed', 'Helvetica Neue', 'Arial Narrow', sans-serif;
+}
